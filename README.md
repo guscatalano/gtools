@@ -30,6 +30,10 @@ Installers (msi, setup.exe) install the normal way. Portable tools go to
 `%LOCALAPPDATA%\Programs\gtools`, with command-line tools on your PATH and apps in the Start menu
 under *gtools*. Every download is checked against the SHA256 that GitHub publishes for it.
 
+**Launcher app:** `gtools launcher` (or download it from the website) installs a small Windows app
+that lists every tool and installs, updates, uninstalls and opens them. It runs the same script as
+the `gtools` command, so either one sees what the other installed.
+
 **Scoop** (tools that don't need an installer):
 
 ```powershell
@@ -85,6 +89,19 @@ wingetcreate submit winget/manifests/g/GusCatalano/<Name>/<version>
 After that, new versions can be submitted the same way (or automated per tool repo with
 `wingetcreate update` or Komac). The website switches that tool's winget command on as soon as
 it's published.
+
+### Release the launcher
+
+The launcher's source is in [`launcher/`](launcher) (WinUI 3, unpackaged, self-contained). Push a
+tag to release it:
+
+```powershell
+git tag launcher-v0.2.0; git push origin launcher-v0.2.0
+```
+
+[The release workflow](.github/workflows/launcher.yml) builds x64 and ARM64 zips, publishes the
+release and rebuilds the catalog. To try it locally:
+`dotnet run --project launcher -p:Platform=x64`.
 
 ### Faster updates
 

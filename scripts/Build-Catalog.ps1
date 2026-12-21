@@ -94,7 +94,8 @@ $resolved = foreach ($t in $config.tools) {
         if (-not $rel) { throw 'no published release' }
         $repoInfo = Invoke-GitHub "repos/$($t.repo)"
 
-        $entry.version = $rel.tag_name -replace '^[vV]', ''
+        # "v1.2.3" and prefixed tags like "launcher-v1.2.3" both become "1.2.3".
+        $entry.version = $rel.tag_name -replace '^(.*-)?[vV](?=\d)', ''
         $entry.tag = $rel.tag_name
         $entry.published = $rel.published_at
         $entry.releaseUrl = $rel.html_url
@@ -201,7 +202,8 @@ foreach ($t in $resolved | Where-Object { $_.status -eq 'available' }) {
         if ($spec.kind -eq 'zip') {
             [void]$installers.AppendLine('  NestedInstallerType: portable')
             [void]$installers.AppendLine('  NestedInstallerFiles:')
-            foreach ($b in $spec.bin) {
+            # winget links every listed exe: command-line tools and the GUI app alike.
+            foreach ($b in @(@($spec.bin) + @($spec.gui) | Where-Object { $_ } | Select-Object -Unique)) {
                 [void]$installers.AppendLine("  - RelativeFilePath: $b")
                 [void]$installers.AppendLine("    PortableCommandAlias: $([IO.Path]::GetFileNameWithoutExtension($b))")
             }

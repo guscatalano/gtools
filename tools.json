@@ -143,6 +143,18 @@
       "status": "soon"
     },
     {
+      "id": "launcher",
+      "name": "gtools launcher",
+      "repo": "guscatalano/gtools",
+      "wingetId": "GusCatalano.GtoolsLauncher",
+      "category": "setup",
+      "summary": "A Windows app to browse, install, update and open every tool on this page.",
+      "windows": {
+        "x64": { "kind": "zip", "files": [{ "asset": "gtools-launcher-x64.zip" }], "gui": "GtoolsLauncher.exe" },
+        "arm64": { "kind": "zip", "files": [{ "asset": "gtools-launcher-arm64.zip" }], "gui": "GtoolsLauncher.exe" }
+      }
+    },
+    {
       "id": "gterminal",
       "name": "GTerminal",
       "repo": "guscatalano/GTerminal",

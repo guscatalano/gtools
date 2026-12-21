@@ -1,0 +1,43 @@
+name: Release launcher
+
+# Push a tag like launcher-v0.2.0 to build the launcher for x64 and ARM64, publish a GitHub
+# release with both zips, and rebuild the catalog so every channel offers the new version.
+on:
+  push:
+    tags: ['launcher-v*']
+
+permissions:
+  contents: write   # create the release
+  actions: write    # start the catalog build
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build x64 and ARM64
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}' -replace '^launcher-v', ''
+          foreach ($arch in 'x64', 'ARM64') {
+            dotnet publish launcher/GtoolsLauncher.csproj -c Release -p:Platform=$arch -p:Version=$version -o "out/$arch"
+            if ($LASTEXITCODE) { throw "publish failed for $arch" }
+            if (-not (Test-Path "out/$arch/GtoolsLauncher.pri")) { throw "out/$arch is missing GtoolsLauncher.pri; the app would crash on start" }
+            Compress-Archive "out/$arch/*" "gtools-launcher-$($arch.ToLowerInvariant()).zip"
+          }
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}' -replace '^launcher-v', ''
+          gh release create '${{ github.ref_name }}' gtools-launcher-x64.zip gtools-launcher-arm64.zip `
+            --title "gtools launcher $version" `
+            --notes "Install with ``gtools launcher``, from https://guscatalano.github.io/gtools, or unzip and run GtoolsLauncher.exe. Needs no runtime: .NET and the Windows App SDK are included."
+          gh workflow run build.yml

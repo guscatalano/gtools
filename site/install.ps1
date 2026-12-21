@@ -91,7 +91,12 @@ function Get-File($File, [string]$Dir) {
     $mb = [math]::Round($File.size / 1MB, 1)
     Write-Step "Downloading $($File.name) ($mb MB)"
     Invoke-WebRequest -Uri $File.url -OutFile $path -UseBasicParsing
-    $hash = (Get-FileHash $path -Algorithm SHA256).Hash
+    # .NET directly rather than Get-FileHash: when Windows PowerShell inherits PowerShell 7's
+    # PSModulePath, the Utility module fails to load and Get-FileHash doesn't exist.
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($path)
+    try { $hash = -join ($sha.ComputeHash($stream) | ForEach-Object { $_.ToString('X2') }) }
+    finally { $stream.Dispose(); $sha.Dispose() }
     if ($hash -ne $File.sha256) {
         Remove-Item $path -Force
         throw "$($File.name) failed its checksum (expected $($File.sha256), got $hash). Nothing was installed."
