@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.GTerminal
+PackageVersion: 0.12.39
+ReleaseDate: 2026-12-21
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/GTerminal/releases/download/v0.12.39/GTerminal_0.12.39_x64_en-US.msi
+  InstallerSha256: 2598F1AAA17F84C3A5511789355722AE9A1C048DD6199BD6E4672BD1F01330F9
+ManifestType: installer
+ManifestVersion: 1.6.0
