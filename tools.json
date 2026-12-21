@@ -1,0 +1,226 @@
+{
+  "$comment": "Single source of truth for gtools. scripts/Build-Catalog.ps1 resolves each tool's latest GitHub release and generates the website catalog, the Scoop bucket and the winget manifests from this file. Asset names are PowerShell wildcard patterns.",
+  "siteUrl": "https://guscatalano.github.io/gtools",
+  "repo": "guscatalano/gtools",
+  "publisher": "Gus Catalano",
+  "wingetPrefix": "GusCatalano",
+  "categories": [
+    { "id": "inspect", "name": "Inspect and debug" },
+    { "id": "remote", "name": "Remote desktop" },
+    { "id": "ai", "name": "AI and MCP" },
+    { "id": "setup", "name": "Terminal and machine setup" },
+    { "id": "home", "name": "Home and fun" }
+  ],
+  "tools": [
+    {
+      "id": "binaryexplorer",
+      "name": "Binary Explorer",
+      "repo": "guscatalano/BinaryExplorer",
+      "category": "inspect",
+      "summary": "Inspect Windows binaries (.exe, .dll, .sys, .winmd, .msi) without running them.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "BinaryExplorer-x64.msi" }] },
+        "arm64": { "kind": "msi", "files": [{ "asset": "BinaryExplorer-ARM64.msi" }] }
+      }
+    },
+    {
+      "id": "simpleeventviewer",
+      "name": "Simple Event Viewer",
+      "repo": "guscatalano/SimpleEventViewer",
+      "category": "inspect",
+      "summary": "A modern Windows Event Log viewer that reads live system logs.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "SimpleEventViewer.msi" }] }
+      }
+    },
+    {
+      "id": "simplepcapviewer",
+      "name": "Simple PCap Viewer",
+      "repo": "guscatalano/SimplePCapViewer",
+      "category": "inspect",
+      "summary": "Open pcap and pcapng captures without learning Wireshark. Includes an MCP server.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "SimplePCapViewer-*.msi" }] }
+      }
+    },
+    {
+      "id": "heisenberg",
+      "name": "Heisenberg",
+      "repo": "guscatalano/Heisenberg",
+      "category": "inspect",
+      "summary": "An MCP server that gives AI agents native Windows debugging tools.",
+      "windows": {
+        "x64": { "kind": "portable", "files": [{ "asset": "heisenberg.exe" }], "bin": ["heisenberg.exe"] }
+      }
+    },
+    {
+      "id": "drivevisualizer",
+      "name": "Drive Visualizer",
+      "repo": "guscatalano/DriveVisualizer",
+      "category": "inspect",
+      "summary": "See what's eating your disk. A fast disk usage map for Windows.",
+      "status": "soon"
+    },
+    {
+      "id": "procmonclone",
+      "name": "ProcMon Clone",
+      "repo": "guscatalano/ProcMonClone",
+      "category": "inspect",
+      "summary": "A reverse-engineered Process Monitor, built for learning how it works.",
+      "status": "soon"
+    },
+    {
+      "id": "rdpeek",
+      "name": "RDPeek",
+      "repo": "guscatalano/RDPeek",
+      "category": "remote",
+      "summary": "A workbench for debugging RDP dynamic virtual channels on remote machines.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "rdpeek-companion.msi" }] }
+      }
+    },
+    {
+      "id": "mockrdp",
+      "name": "Mock RDP",
+      "repo": "guscatalano/MockRDPServer",
+      "category": "remote",
+      "summary": "An RDP endpoint to test clients against, without spinning up Windows.",
+      "windows": {
+        "x64": {
+          "kind": "portable",
+          "files": [{ "asset": "MockRdpTray.exe" }, { "asset": "MockRdpCli.exe" }],
+          "gui": "MockRdpTray.exe",
+          "bin": ["MockRdpCli.exe"]
+        }
+      }
+    },
+    {
+      "id": "nexusrdm",
+      "name": "NexusRDM",
+      "repo": "guscatalano/NexusRDM",
+      "category": "remote",
+      "summary": "Keep every SSH and RDP connection you care about in one window.",
+      "status": "soon"
+    },
+    {
+      "id": "deskhand",
+      "name": "Deskhand",
+      "repo": "guscatalano/Deskhand",
+      "category": "ai",
+      "summary": "Let an AI agent see and control your Windows desktop over MCP or a web page.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "Deskhand.msi" }] }
+      }
+    },
+    {
+      "id": "aiproxy",
+      "name": "AI Proxy",
+      "repo": "guscatalano/AI_Proxy",
+      "category": "ai",
+      "summary": "Watch and filter what your AI clients send, with a proxy that sits in between.",
+      "platforms": ["windows", "macos", "linux"],
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "ai-proxy-*.msi" }] }
+      },
+      "scoop": {
+        "x64": { "kind": "portable", "files": [{ "asset": "ai-proxy-win32-x64.exe", "as": "ai-proxy.exe" }], "bin": ["ai-proxy.exe"] }
+      }
+    },
+    {
+      "id": "mcplocator",
+      "name": "MCP Locator",
+      "repo": "guscatalano/mcp-locator",
+      "category": "ai",
+      "summary": "Lets any app on the machine find and start local and remote MCP servers.",
+      "status": "soon"
+    },
+    {
+      "id": "sandboxmcp",
+      "name": "Sandbox MCP",
+      "repo": "guscatalano/SandboxMCP",
+      "category": "ai",
+      "summary": "Disposable Windows 11 VMs on Proxmox that an AI agent can create and drive.",
+      "status": "soon"
+    },
+    {
+      "id": "gterminal",
+      "name": "GTerminal",
+      "repo": "guscatalano/GTerminal",
+      "category": "setup",
+      "summary": "A Windows terminal whose sessions survive closing the tab or the window.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "GTerminal_*_x64_en-US.msi" }] }
+      }
+    },
+    {
+      "id": "groundhog",
+      "name": "Groundhog",
+      "repo": "guscatalano/Groundhog",
+      "category": "setup",
+      "summary": "Bring a fresh Windows machine to a known state: apps, config, registry and more.",
+      "windows": {
+        "x64": { "kind": "zip", "files": [{ "asset": "groundhog-x64.zip" }], "bin": ["groundhog.exe", "groundhog-agent.exe"] },
+        "arm64": { "kind": "zip", "files": [{ "asset": "groundhog-arm64.zip" }], "bin": ["groundhog.exe", "groundhog-agent.exe"] }
+      }
+    },
+    {
+      "id": "monitoranchor",
+      "name": "Monitor Anchor",
+      "repo": "guscatalano/MonitorAnchor",
+      "category": "setup",
+      "summary": "Keeps your display layout the way you set it, whatever Windows tries to do.",
+      "windows": {
+        "x64": {
+          "kind": "portable",
+          "files": [{ "asset": "MonitorAnchor-selfcontained.exe", "as": "MonitorAnchor.exe" }],
+          "gui": "MonitorAnchor.exe"
+        }
+      }
+    },
+    {
+      "id": "patchpanel",
+      "name": "PatchPanel",
+      "repo": "guscatalano/PatchPanel",
+      "category": "setup",
+      "summary": "Patch management for a mixed fleet of Linux, Windows and hypervisors.",
+      "status": "soon"
+    },
+    {
+      "id": "kvmcontrol",
+      "name": "KVM Control",
+      "repo": "guscatalano/Level1TechKVMControl",
+      "category": "setup",
+      "summary": "Control a Level1Techs HDMI 2.1 KVM from the command line or over HTTP.",
+      "status": "soon"
+    },
+    {
+      "id": "pixelpet",
+      "name": "PixelPet",
+      "repo": "guscatalano/PixelPet",
+      "category": "home",
+      "summary": "A pixel-art cat (or dog) that lives on your desktop.",
+      "platforms": ["windows", "macos"],
+      "windows": {
+        "x64": { "kind": "nsis", "files": [{ "asset": "PixelPet-Setup-*.exe" }] }
+      }
+    },
+    {
+      "id": "dogcam",
+      "name": "DogCam",
+      "repo": "guscatalano/LaptopDogCam",
+      "category": "home",
+      "summary": "Watch and listen to your dog from your phone, using a laptop you already own.",
+      "windows": {
+        "x64": { "kind": "msi", "files": [{ "asset": "DogCam-*-x64.msi" }] }
+      }
+    },
+    {
+      "id": "rtspfinder",
+      "name": "RTSP URL Finder",
+      "repo": "guscatalano/RTSPStreamUrlFinder",
+      "category": "home",
+      "summary": "Find a camera's working RTSP stream URL when you know its login.",
+      "status": "soon"
+    }
+  ]
+}

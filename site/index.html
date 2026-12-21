@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gtools</title>
+  <meta name="description" content="Windows tools by Gus Catalano: binary and log viewers, RDP helpers, MCP servers and a desktop cat. Pick the ones you want and install them with one command.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315202E'/><rect x='6' y='13' width='20' height='6' fill='%23F5C518'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1 class="wordmark">gtools</h1>
+      <p class="intro">Windows tools I've built: viewers for binaries, logs and packet captures, RDP helpers, MCP servers for AI agents, and a desktop cat. Tick the ones you want and paste one command.</p>
+    </div>
+  </header>
+
+  <section class="console" aria-label="Install command">
+    <div class="wrap console-inner">
+      <div class="tabs" role="tablist" aria-label="Install with">
+        <button role="tab" id="tab-ps" aria-selected="true" aria-controls="command" data-via="ps">PowerShell</button>
+        <button role="tab" id="tab-winget" aria-selected="false" aria-controls="command" data-via="winget">winget</button>
+        <button role="tab" id="tab-scoop" aria-selected="false" aria-controls="command" data-via="scoop">Scoop</button>
+      </div>
+      <div class="command-row" id="command" role="tabpanel">
+        <pre class="command"><code id="command-text"></code></pre>
+        <button class="copy" id="copy" type="button">Copy</button>
+      </div>
+      <p class="command-note" id="command-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main class="wrap" id="tools">
+    <p class="loading">Loading the tool list…</p>
+  </main>
+
+  <footer class="wrap footer">
+    <p id="footer-text">Versions and downloads come straight from each tool's latest GitHub release.</p>
+    <p class="footer-links"><a href="https://github.com/guscatalano/gtools">gtools on GitHub</a> <a href="catalog.json">Catalog as JSON</a></p>
+  </footer>
+
+  <template id="tool-row">
+    <li class="tool">
+      <label class="pick">
+        <input type="checkbox">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="tool-text">
+          <span class="tool-name"></span>
+          <span class="tool-summary"></span>
+        </span>
+      </label>
+      <span class="tool-meta"></span>
+      <span class="tool-actions">
+        <a class="download"></a>
+        <a class="alt"></a>
+        <a class="source">Source</a>
+      </span>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

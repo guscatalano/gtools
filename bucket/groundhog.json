@@ -1,0 +1,20 @@
+{
+  "version": "0.38.0",
+  "description": "Bring a fresh Windows machine to a known state: apps, config, registry and more.",
+  "homepage": "https://github.com/guscatalano/Groundhog",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/guscatalano/Groundhog/releases/download/v0.38.0/groundhog-x64.zip",
+      "hash": "bce0977e6c63dd18a441bf61f67f8e38ca912ee333f0074749da3bde87a22ce3"
+    },
+    "arm64": {
+      "url": "https://github.com/guscatalano/Groundhog/releases/download/v0.38.0/groundhog-arm64.zip",
+      "hash": "c79e5d2cc46f1194bb2d2c1b1fd42cd77afba518d2a29bb89024f3864fc02360"
+    }
+  },
+  "bin": [
+    "groundhog.exe",
+    "groundhog-agent.exe"
+  ]
+}

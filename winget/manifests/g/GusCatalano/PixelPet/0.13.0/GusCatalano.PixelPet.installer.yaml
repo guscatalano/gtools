@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.PixelPet
+PackageVersion: 0.13.0
+ReleaseDate: 2026-10-03
+Installers:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/guscatalano/PixelPet/releases/download/v0.13.0/PixelPet-Setup-0.13.0.exe
+  InstallerSha256: F6CCF2848796DEB2A62BCBEBBB0EEBC0F909695F2B618A894ED5C00E935A0109
+ManifestType: installer
+ManifestVersion: 1.6.0

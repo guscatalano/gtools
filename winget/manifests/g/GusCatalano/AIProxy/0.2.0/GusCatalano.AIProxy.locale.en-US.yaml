@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.AIProxy
+PackageVersion: 0.2.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'AI Proxy'
+PackageUrl: https://github.com/guscatalano/AI_Proxy
+License: 'MIT'
+ShortDescription: 'Watch and filter what your AI clients send, with a proxy that sits in between.'
+ReleaseNotesUrl: https://github.com/guscatalano/AI_Proxy/releases/tag/v0.2.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.RDPeek
+PackageVersion: 0.7.7
+ReleaseDate: 2026-12-14
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/RDPeek/releases/download/v0.7.7/rdpeek-companion.msi
+  InstallerSha256: F9759A3F1AC2E56444D976C92BC31386B113ADCA242D523CD45493459BFB94CB
+ManifestType: installer
+ManifestVersion: 1.6.0

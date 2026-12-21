@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.BinaryExplorer
+PackageVersion: 1.0.4
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Binary Explorer'
+PackageUrl: https://github.com/guscatalano/BinaryExplorer
+License: 'MIT'
+ShortDescription: 'Inspect Windows binaries (.exe, .dll, .sys, .winmd, .msi) without running them.'
+ReleaseNotesUrl: https://github.com/guscatalano/BinaryExplorer/releases/tag/v1.0.4
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

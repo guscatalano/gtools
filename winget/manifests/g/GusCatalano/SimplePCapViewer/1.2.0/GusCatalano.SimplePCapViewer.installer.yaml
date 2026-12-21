@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.SimplePCapViewer
+PackageVersion: 1.2.0
+ReleaseDate: 2026-05-26
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/SimplePCapViewer/releases/download/v1.2.0/SimplePCapViewer-1.2.0.msi
+  InstallerSha256: C438DC7CC57F8386DC16BF691718C4C28BC3E930AAD6B34794BCC2B789C9A0C7
+ManifestType: installer
+ManifestVersion: 1.6.0

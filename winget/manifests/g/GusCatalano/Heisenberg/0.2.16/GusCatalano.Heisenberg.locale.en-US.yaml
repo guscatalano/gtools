@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.Heisenberg
+PackageVersion: 0.2.16
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Heisenberg'
+PackageUrl: https://github.com/guscatalano/Heisenberg
+License: 'See repository'
+ShortDescription: 'An MCP server that gives AI agents native Windows debugging tools.'
+ReleaseNotesUrl: https://github.com/guscatalano/Heisenberg/releases/tag/v0.2.16
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,25 @@
+{
+  "version": "0.7.4",
+  "description": "An RDP endpoint to test clients against, without spinning up Windows.",
+  "homepage": "https://github.com/guscatalano/MockRDPServer",
+  "license": "Unknown",
+  "architecture": {
+    "64bit": {
+      "url": [
+        "https://github.com/guscatalano/MockRDPServer/releases/download/v0.7.4/MockRdpTray.exe",
+        "https://github.com/guscatalano/MockRDPServer/releases/download/v0.7.4/MockRdpCli.exe"
+      ],
+      "hash": [
+        "53df6e55b741b5b89121244ab9ffa698cb2800743043c2cd8c298bd111545432",
+        "f1426f1bd914d922351a64a565e86c281bccf677473728f2ba5c4fa06a37c80a"
+      ]
+    }
+  },
+  "bin": "MockRdpCli.exe",
+  "shortcuts": [
+    [
+      "MockRdpTray.exe",
+      "Mock RDP"
+    ]
+  ]
+}

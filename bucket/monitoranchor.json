@@ -1,0 +1,18 @@
+{
+  "version": "2.6.1",
+  "description": "Keeps your display layout the way you set it, whatever Windows tries to do.",
+  "homepage": "https://github.com/guscatalano/MonitorAnchor",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/guscatalano/MonitorAnchor/releases/download/v2.6.1/MonitorAnchor-selfcontained.exe#/MonitorAnchor.exe",
+      "hash": "0a63abf305c5616fd2ce4c7c849c907e6cc02bdb84e6796428e6f5cb2ff617fe"
+    }
+  },
+  "shortcuts": [
+    [
+      "MonitorAnchor.exe",
+      "Monitor Anchor"
+    ]
+  ]
+}

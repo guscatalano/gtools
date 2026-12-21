@@ -1,0 +1,13 @@
+{
+  "version": "0.2.16",
+  "description": "An MCP server that gives AI agents native Windows debugging tools.",
+  "homepage": "https://github.com/guscatalano/Heisenberg",
+  "license": "Unknown",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/guscatalano/Heisenberg/releases/download/v0.2.16/heisenberg.exe",
+      "hash": "8c03b6f2b794ec6f4058fbcb6d3b6687393b3098c2454e3e8a1bd7b5103f80db"
+    }
+  },
+  "bin": "heisenberg.exe"
+}

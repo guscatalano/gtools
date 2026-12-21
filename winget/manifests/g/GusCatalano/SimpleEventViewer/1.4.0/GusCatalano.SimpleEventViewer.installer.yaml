@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.SimpleEventViewer
+PackageVersion: 1.4.0
+ReleaseDate: 2026-12-21
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/SimpleEventViewer/releases/download/v1.4.0/SimpleEventViewer.msi
+  InstallerSha256: A901CA1DCD30D59A87073027257D27952C31F5015B48C63591282EDFF6E61AA2
+ManifestType: installer
+ManifestVersion: 1.6.0

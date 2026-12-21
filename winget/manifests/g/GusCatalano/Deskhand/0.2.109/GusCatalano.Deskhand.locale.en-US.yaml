@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.Deskhand
+PackageVersion: 0.2.109
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Deskhand'
+PackageUrl: https://github.com/guscatalano/Deskhand
+License: 'See repository'
+ShortDescription: 'Let an AI agent see and control your Windows desktop over MCP or a web page.'
+ReleaseNotesUrl: https://github.com/guscatalano/Deskhand/releases/tag/v0.2.109
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

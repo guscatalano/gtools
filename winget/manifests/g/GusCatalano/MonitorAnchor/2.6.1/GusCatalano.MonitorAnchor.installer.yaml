@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.MonitorAnchor
+PackageVersion: 2.6.1
+ReleaseDate: 2026-09-20
+Installers:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/guscatalano/MonitorAnchor/releases/download/v2.6.1/MonitorAnchor-selfcontained.exe
+  InstallerSha256: 0A63ABF305C5616FD2CE4C7C849C907E6CC02BDB84E6796428E6F5CB2FF617FE
+  Commands:
+  - monitoranchor
+ManifestType: installer
+ManifestVersion: 1.6.0

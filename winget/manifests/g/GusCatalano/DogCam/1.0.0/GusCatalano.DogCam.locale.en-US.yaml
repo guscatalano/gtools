@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.DogCam
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'DogCam'
+PackageUrl: https://github.com/guscatalano/LaptopDogCam
+License: 'See repository'
+ShortDescription: 'Watch and listen to your dog from your phone, using a laptop you already own.'
+ReleaseNotesUrl: https://github.com/guscatalano/LaptopDogCam/releases/tag/v1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.SimplePCapViewer
+PackageVersion: 1.2.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Simple PCap Viewer'
+PackageUrl: https://github.com/guscatalano/SimplePCapViewer
+License: 'See repository'
+ShortDescription: 'Open pcap and pcapng captures without learning Wireshark. Includes an MCP server.'
+ReleaseNotesUrl: https://github.com/guscatalano/SimplePCapViewer/releases/tag/v1.2.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

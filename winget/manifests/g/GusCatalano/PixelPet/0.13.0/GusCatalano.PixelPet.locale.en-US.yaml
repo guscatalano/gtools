@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.PixelPet
+PackageVersion: 0.13.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'PixelPet'
+PackageUrl: https://github.com/guscatalano/PixelPet
+License: 'MIT'
+ShortDescription: 'A pixel-art cat (or dog) that lives on your desktop.'
+ReleaseNotesUrl: https://github.com/guscatalano/PixelPet/releases/tag/v0.13.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

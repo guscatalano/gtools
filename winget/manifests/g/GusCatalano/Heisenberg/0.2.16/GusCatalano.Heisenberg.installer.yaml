@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.Heisenberg
+PackageVersion: 0.2.16
+ReleaseDate: 2026-10-19
+Installers:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/guscatalano/Heisenberg/releases/download/v0.2.16/heisenberg.exe
+  InstallerSha256: 8C03B6F2B794EC6F4058FBCB6D3B6687393B3098C2454E3E8A1BD7B5103F80DB
+  Commands:
+  - heisenberg
+ManifestType: installer
+ManifestVersion: 1.6.0

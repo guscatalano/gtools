@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.Groundhog
+PackageVersion: 0.38.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Groundhog'
+PackageUrl: https://github.com/guscatalano/Groundhog
+License: 'MIT'
+ShortDescription: 'Bring a fresh Windows machine to a known state: apps, config, registry and more.'
+ReleaseNotesUrl: https://github.com/guscatalano/Groundhog/releases/tag/v0.38.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

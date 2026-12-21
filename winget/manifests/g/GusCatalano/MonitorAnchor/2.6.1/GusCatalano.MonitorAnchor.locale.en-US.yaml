@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.MonitorAnchor
+PackageVersion: 2.6.1
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Monitor Anchor'
+PackageUrl: https://github.com/guscatalano/MonitorAnchor
+License: 'MIT'
+ShortDescription: 'Keeps your display layout the way you set it, whatever Windows tries to do.'
+ReleaseNotesUrl: https://github.com/guscatalano/MonitorAnchor/releases/tag/v2.6.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

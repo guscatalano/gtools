@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.SimpleEventViewer
+PackageVersion: 1.4.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'Simple Event Viewer'
+PackageUrl: https://github.com/guscatalano/SimpleEventViewer
+License: 'MIT'
+ShortDescription: 'A modern Windows Event Log viewer that reads live system logs.'
+ReleaseNotesUrl: https://github.com/guscatalano/SimpleEventViewer/releases/tag/v1.4.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

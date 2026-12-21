@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.Groundhog
+PackageVersion: 0.38.0
+ReleaseDate: 2026-10-20
+Installers:
+- Architecture: x64
+  InstallerType: zip
+  InstallerUrl: https://github.com/guscatalano/Groundhog/releases/download/v0.38.0/groundhog-x64.zip
+  InstallerSha256: BCE0977E6C63DD18A441BF61F67F8E38CA912EE333F0074749DA3BDE87A22CE3
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: groundhog.exe
+    PortableCommandAlias: groundhog
+  - RelativeFilePath: groundhog-agent.exe
+    PortableCommandAlias: groundhog-agent
+- Architecture: arm64
+  InstallerType: zip
+  InstallerUrl: https://github.com/guscatalano/Groundhog/releases/download/v0.38.0/groundhog-arm64.zip
+  InstallerSha256: C79E5D2CC46F1194BB2D2C1B1FD42CD77AFBA518D2A29BB89024F3864FC02360
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: groundhog.exe
+    PortableCommandAlias: groundhog
+  - RelativeFilePath: groundhog-agent.exe
+    PortableCommandAlias: groundhog-agent
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "description": "Watch and filter what your AI clients send, with a proxy that sits in between.",
+  "homepage": "https://github.com/guscatalano/AI_Proxy",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/guscatalano/AI_Proxy/releases/download/v0.2.0/ai-proxy-win32-x64.exe#/ai-proxy.exe",
+      "hash": "04755d993cd467d1b6767deb19a716992d94f6ab0e11f77afb279ef6a7a22f80"
+    }
+  },
+  "bin": "ai-proxy.exe"
+}

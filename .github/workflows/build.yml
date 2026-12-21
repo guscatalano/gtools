@@ -1,0 +1,62 @@
+name: Build catalog
+
+# Rebuilds the website, the Scoop bucket and the winget manifests from tools.json and each tool's
+# latest GitHub release. Runs on changes, every 6 hours (to pick up new tool releases), on demand,
+# and when a tool repo sends a `tool-released` repository_dispatch.
+on:
+  push:
+    branches: [main]
+    paths: ['tools.json', 'site/**', 'scripts/**', '.github/workflows/build.yml']
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [tool-released]
+
+permissions:
+  contents: write   # commit regenerated bucket/ and winget/
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate catalog, site, bucket and winget manifests
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/Build-Catalog.ps1
+
+      - name: Commit regenerated manifests
+        run: |
+          git add -A bucket winget
+          if git diff --cached --quiet; then
+            echo "No manifest changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update manifests from latest releases"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.DogCam
+PackageVersion: 1.0.0
+ReleaseDate: 2026-08-31
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/LaptopDogCam/releases/download/v1.0.0/DogCam-1.0.0-x64.msi
+  InstallerSha256: 5F1C86398CEFBF950531BA4C00E7A3F26938F32EA0D03CD59C20D22EC6F3DE7E
+ManifestType: installer
+ManifestVersion: 1.6.0

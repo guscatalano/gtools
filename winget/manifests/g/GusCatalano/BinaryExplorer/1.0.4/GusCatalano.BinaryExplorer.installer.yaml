@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.BinaryExplorer
+PackageVersion: 1.0.4
+ReleaseDate: 2026-05-24
+Installers:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/BinaryExplorer/releases/download/v1.0.4/BinaryExplorer-x64.msi
+  InstallerSha256: 0926C707EFD0261FB400755200CF9326AD7B0A2485EAD3031529DB3CBDC99D86
+- Architecture: arm64
+  InstallerType: msi
+  InstallerUrl: https://github.com/guscatalano/BinaryExplorer/releases/download/v1.0.4/BinaryExplorer-ARM64.msi
+  InstallerSha256: 6989DDF2565A2C202748D8D6CFCCCBDBFF7928010942EA0B885CAC2FB1B7867E
+ManifestType: installer
+ManifestVersion: 1.6.0
