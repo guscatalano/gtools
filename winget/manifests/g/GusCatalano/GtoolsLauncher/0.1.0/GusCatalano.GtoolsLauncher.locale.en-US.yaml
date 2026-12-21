@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: GusCatalano.GtoolsLauncher
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: 'Gus Catalano'
+PublisherUrl: https://github.com/guscatalano
+PackageName: 'gtools launcher'
+PackageUrl: https://github.com/guscatalano/gtools
+License: 'See repository'
+ShortDescription: 'A Windows app to browse, install, update and open every tool on this page.'
+ReleaseNotesUrl: https://github.com/guscatalano/gtools/releases/tag/launcher-v0.1.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

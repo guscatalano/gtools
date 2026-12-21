@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: GusCatalano.GtoolsLauncher
+PackageVersion: 0.1.0
+ReleaseDate: 2026-12-21
+Installers:
+- Architecture: x64
+  InstallerType: zip
+  InstallerUrl: https://github.com/guscatalano/gtools/releases/download/launcher-v0.1.0/gtools-launcher-x64.zip
+  InstallerSha256: 272CD3C7DCAEAD1BD16217370AB74E8C3D47AB8036587C407C82849CDF8DC707
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: GtoolsLauncher.exe
+    PortableCommandAlias: GtoolsLauncher
+- Architecture: arm64
+  InstallerType: zip
+  InstallerUrl: https://github.com/guscatalano/gtools/releases/download/launcher-v0.1.0/gtools-launcher-arm64.zip
+  InstallerSha256: 1D2B3477907336BA6533A9947A72341982ED46B44F5B63D8062DF893876FD6C8
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: GtoolsLauncher.exe
+    PortableCommandAlias: GtoolsLauncher
+ManifestType: installer
+ManifestVersion: 1.6.0

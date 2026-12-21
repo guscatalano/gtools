@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "description": "A Windows app to browse, install, update and open every tool on this page.",
+  "homepage": "https://github.com/guscatalano/gtools",
+  "license": "Unknown",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/guscatalano/gtools/releases/download/launcher-v0.1.0/gtools-launcher-x64.zip",
+      "hash": "272cd3c7dcaead1bd16217370ab74e8c3d47ab8036587c407c82849cdf8dc707"
+    },
+    "arm64": {
+      "url": "https://github.com/guscatalano/gtools/releases/download/launcher-v0.1.0/gtools-launcher-arm64.zip",
+      "hash": "1d2b3477907336ba6533a9947a72341982ed46b44f5b63d8062df893876fd6c8"
+    }
+  },
+  "shortcuts": [
+    [
+      "GtoolsLauncher.exe",
+      "gtools launcher"
+    ]
+  ]
+}
