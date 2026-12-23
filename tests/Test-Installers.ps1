@@ -15,11 +15,12 @@
   Run it elevated so msi installs don't stop at a UAC prompt:
     powershell -ExecutionPolicy Bypass -File Test-Installers.ps1 [-Tools gterminal,deskhand] [-Catalog <url>]
 
-  Writes installer-results.json next to the script and exits 1 if anything failed.
+  Writes installer-results.json to -OutDir (default: next to the script) and exits 1 if anything failed.
 #>
 param(
     [string[]]$Tools,
-    [string]$Catalog = 'https://guscatalano.github.io/gtools/catalog.json'
+    [string]$Catalog = 'https://guscatalano.github.io/gtools/catalog.json',
+    [string]$OutDir = $PSScriptRoot
 )
 
 $ErrorActionPreference = 'Stop'
@@ -101,7 +102,7 @@ $results = foreach ($t in $targets) {
     [pscustomobject]$r
 }
 
-$out = Join-Path $PSScriptRoot 'installer-results.json'
+$out = Join-Path $OutDir 'installer-results.json'
 ConvertTo-Json -InputObject @($results) -Depth 4 | Set-Content $out -Encoding UTF8
 $failed = @($results | Where-Object { -not $_.pass })
 Write-Host ''
