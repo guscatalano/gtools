@@ -1,3 +1,4 @@
 _site/
 launcher/bin/
 launcher/obj/
+tests/installer-results.json
