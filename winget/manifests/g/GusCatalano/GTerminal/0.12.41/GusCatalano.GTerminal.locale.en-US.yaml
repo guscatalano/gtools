@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
 PackageIdentifier: GusCatalano.GTerminal
-PackageVersion: 0.12.39
+PackageVersion: 0.12.41
 PackageLocale: en-US
 Publisher: 'Gus Catalano'
 PublisherUrl: https://github.com/guscatalano
@@ -8,6 +8,6 @@ PackageName: 'GTerminal'
 PackageUrl: https://github.com/guscatalano/GTerminal
 License: 'See repository'
 ShortDescription: 'A Windows terminal whose sessions survive closing the tab or the window.'
-ReleaseNotesUrl: https://github.com/guscatalano/GTerminal/releases/tag/v0.12.39
+ReleaseNotesUrl: https://github.com/guscatalano/GTerminal/releases/tag/v0.12.41
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0
