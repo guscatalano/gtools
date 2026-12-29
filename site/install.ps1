@@ -85,18 +85,51 @@ function Add-UserPath([string]$Dir) {
     if (($env:Path.Split(';')) -notcontains $Dir) { $env:Path = "$env:Path;$Dir" }
 }
 
-function Get-File($File, [string]$Dir) {
-    New-Item $Dir -ItemType Directory -Force | Out-Null
-    $path = Join-Path $Dir $File.name
-    $mb = [math]::Round($File.size / 1MB, 1)
-    Write-Step "Downloading $($File.name) ($mb MB)"
-    Invoke-WebRequest -Uri $File.url -OutFile $path -UseBasicParsing
+function Get-Sha256([string]$Path) {
     # .NET directly rather than Get-FileHash: when Windows PowerShell inherits PowerShell 7's
     # PSModulePath, the Utility module fails to load and Get-FileHash doesn't exist.
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    $stream = [System.IO.File]::OpenRead($path)
-    try { $hash = -join ($sha.ComputeHash($stream) | ForEach-Object { $_.ToString('X2') }) }
+    $stream = [System.IO.File]::OpenRead($Path)
+    try { return -join ($sha.ComputeHash($stream) | ForEach-Object { $_.ToString('X2') }) }
     finally { $stream.Dispose(); $sha.Dispose() }
+}
+
+function Save-Url([string]$Url, [string]$Path) {
+    # curl.exe ships with Windows 10 1803+; it streams to disk and gives up on a stalled connection
+    # (under 10 KB/s for a minute). Invoke-WebRequest on 5.1 buffers everything and never times out.
+    $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            if ($curl) {
+                & $curl.Source -fsSL --connect-timeout 30 --speed-limit 10240 --speed-time 60 -o $Path $Url
+                if ($LASTEXITCODE -ne 0) { throw "curl exited with code $LASTEXITCODE" }
+            } else {
+                Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing -TimeoutSec 600
+            }
+            return
+        } catch {
+            Remove-Item $Path -Force -ErrorAction SilentlyContinue
+            if ($attempt -eq 3) { throw "Download failed after 3 attempts: $Url ($_)" }
+            Write-Step "Download interrupted ($_), retrying"
+            Start-Sleep -Seconds (5 * $attempt)
+        }
+    }
+}
+
+function Get-File($File, [string]$Dir) {
+    New-Item $Dir -ItemType Directory -Force | Out-Null
+    $path = Join-Path $Dir $File.name
+    # GTOOLS_CACHE=<folder> reuses files already downloaded there (checked against the catalog hash).
+    $cached = if ($env:GTOOLS_CACHE) { Join-Path $env:GTOOLS_CACHE $File.name }
+    if ($cached -and (Test-Path $cached) -and (Get-Sha256 $cached) -eq $File.sha256) {
+        Write-Step "Using cached $($File.name)"
+        Copy-Item $cached $path -Force
+    } else {
+        $mb = [math]::Round($File.size / 1MB, 1)
+        Write-Step "Downloading $($File.name) ($mb MB)"
+        Save-Url $File.url $path
+    }
+    $hash = Get-Sha256 $path
     if ($hash -ne $File.sha256) {
         Remove-Item $path -Force
         throw "$($File.name) failed its checksum (expected $($File.sha256), got $hash). Nothing was installed."
@@ -116,6 +149,10 @@ function Get-MsiProductCode([string]$Path) {
 }
 
 function Invoke-Msiexec([string[]]$ArgList) {
+    # GTOOLS_MSILOG=<folder> keeps a verbose msiexec log per run (used by the installer tests).
+    if ($env:GTOOLS_MSILOG) {
+        $ArgList += '/l*v', ('"{0}"' -f (Join-Path $env:GTOOLS_MSILOG ("msi-{0:yyyyMMdd-HHmmss-fff}.log" -f (Get-Date))))
+    }
     $p = Start-Process msiexec.exe -ArgumentList $ArgList -Wait -PassThru
     return $p.ExitCode
 }
@@ -155,7 +192,7 @@ function Install-GtoolsCommand {
     try {
         New-Item $BinDir -ItemType Directory -Force | Out-Null
         $script = Join-Path $Root 'gtools.ps1'
-        Invoke-WebRequest -Uri "$BaseUrl/install.ps1" -OutFile $script -UseBasicParsing
+        Invoke-WebRequest -Uri "$BaseUrl/install.ps1" -OutFile $script -UseBasicParsing -TimeoutSec 60
         $shim = "@powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0..\gtools.ps1`" %*"
         Set-Content (Join-Path $BinDir 'gtools.cmd') $shim -Encoding ASCII
         Add-UserPath $BinDir
@@ -250,8 +287,17 @@ function Uninstall-Tool($Tool, $Entry) {
         'nsis' {
             $u = Find-UninstallEntry $Tool.name
             if (-not $u) { Write-Bad "Couldn't find $($Tool.name) in installed apps. Remove it from Settings > Apps."; return }
-            $cmd = $u.UninstallString.Trim('"')
-            Start-Process $cmd -ArgumentList '/S' -Wait
+            # UninstallString is a command line, e.g. "C:\...\Uninstall PixelPet.exe" /currentuser.
+            $line = if ($u.PSObject.Properties.Name -contains 'QuietUninstallString' -and $u.QuietUninstallString) { $u.QuietUninstallString } else { "$($u.UninstallString) /S" }
+            if ($line -match '^\s*"([^"]+)"\s*(.*)$' -or $line -match '^\s*(\S+\.exe)\s*(.*)$') { $exe, $rest = $Matches[1], $Matches[2] }
+            else { Write-Bad "Couldn't read the uninstall command for $($Tool.name). Remove it from Settings > Apps."; return }
+            if ($rest -notmatch '(^|\s)/S(\s|$)') { $rest = "$rest /S".Trim() }
+            $p = Start-Process $exe -ArgumentList $rest -Wait -PassThru
+            if ($p.ExitCode -ne 0) { Write-Bad "The uninstaller failed with exit code $($p.ExitCode)."; return }
+            # NSIS uninstallers copy themselves to %TEMP% and return at once, so wait for the entry to go.
+            $deadline = (Get-Date).AddMinutes(2)
+            while ((Find-UninstallEntry $Tool.name) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
+            if (Find-UninstallEntry $Tool.name) { Write-Bad "$($Tool.name) is still installed. Remove it from Settings > Apps."; return }
         }
         default {
             $dir = Join-Path $Root $Tool.id
@@ -327,7 +373,7 @@ function Resolve-Ids($Catalog, [string[]]$Ids) {
 # --- main -----------------------------------------------------------------------------------------
 
 try {
-    $catalog = Invoke-RestMethod -Uri $CatalogUrl -UseBasicParsing
+    $catalog = Invoke-RestMethod -Uri $CatalogUrl -UseBasicParsing -TimeoutSec 60
 } catch {
     Write-Bad "Couldn't download the tool list from $CatalogUrl : $($_.Exception.Message)"
     return

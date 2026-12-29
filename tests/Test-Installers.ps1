@@ -20,7 +20,13 @@
 param(
     [string[]]$Tools,
     [string]$Catalog = 'https://guscatalano.github.io/gtools/catalog.json',
-    [string]$OutDir = $PSScriptRoot
+    [string]$OutDir = $PSScriptRoot,
+    # Test a local install.ps1 instead of the published one.
+    [string]$Script,
+    # A step that runs longer than this is killed and recorded as hung (with a process list and screenshot).
+    [int]$StepMinutes = 10,
+    # Folder of already-downloaded installers (install.ps1's GTOOLS_CACHE); each file is hash-checked.
+    [string]$Cache
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,8 +38,12 @@ if (-not $isAdmin) { Write-Warning 'Not elevated: per-machine msi packages will 
 
 $env:GTOOLS_CATALOG = $Catalog
 $base = $Catalog.Substring(0, $Catalog.LastIndexOf('/'))
-$script = Join-Path $env:TEMP 'gtools-under-test.ps1'
-Invoke-WebRequest "$base/install.ps1" -OutFile $script -UseBasicParsing
+$underTest = Join-Path $env:TEMP 'gtools-under-test.ps1'
+if ($Script) { Copy-Item $Script $underTest -Force } else { Invoke-WebRequest "$base/install.ps1" -OutFile $underTest -UseBasicParsing }
+if ($Cache) { $env:GTOOLS_CACHE = $Cache }
+$env:GTOOLS_MSILOG = Join-Path $OutDir 'msi-logs'
+New-Item -ItemType Directory -Force $env:GTOOLS_MSILOG | Out-Null
+Write-Host "Elevated: $isAdmin  User: $env:USERNAME  Script: $(if ($Script) { $Script } else { "$base/install.ps1" })"
 $cat = Invoke-RestMethod $Catalog -UseBasicParsing
 $state = Join-Path $env:LOCALAPPDATA 'Programs\gtools\installed.json'
 
@@ -70,8 +80,36 @@ function Get-StateVersion($id) {
     ($parsed | ForEach-Object { $_ } | Where-Object { $_.id -eq $id }).version
 }
 
+function Save-Screenshot([string]$Path) {
+    try {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        $b = [Windows.Forms.SystemInformation]::VirtualScreen
+        $bmp = New-Object Drawing.Bitmap $b.Width, $b.Height
+        $g = [Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
+        $bmp.Save($Path, [Drawing.Imaging.ImageFormat]::Png)
+        $g.Dispose(); $bmp.Dispose()
+    } catch { Write-Host "   screenshot failed: $_" }
+}
+
+$step = 0
 function Invoke-Gtools([string[]]$ArgList) {
-    $log = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script @ArgList 2>&1 | Out-String
+    $script:step++
+    $outFile = Join-Path $OutDir ("step{0:00}-out.txt" -f $step)
+    $errFile = Join-Path $OutDir ("step{0:00}-err.txt" -f $step)
+    $quoted = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$underTest`"") + $ArgList
+    $p = Start-Process powershell.exe -ArgumentList $quoted -RedirectStandardOutput $outFile -RedirectStandardError $errFile -PassThru -WindowStyle Hidden
+    if (-not $p.WaitForExit($StepMinutes * 60000)) {
+        Write-Host "   HUNG after $StepMinutes min: gtools $ArgList" -ForegroundColor Red
+        Save-Screenshot (Join-Path $OutDir ("step{0:00}-hung.png" -f $step))
+        Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine |
+            Format-Table -AutoSize -Wrap | Out-String -Width 400 | Set-Content (Join-Path $OutDir ("step{0:00}-processes.txt" -f $step))
+        # Kill the step's process tree, then any installer it left running.
+        & taskkill.exe /PID $p.Id /T /F 2>&1 | Out-Null
+        Get-Process msiexec -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -ne 0 } | Stop-Process -Force -ErrorAction SilentlyContinue
+        $hung = "HUNG after $StepMinutes min`n"
+    } else { $hung = '' }
+    $log = $hung + ((Get-Content $outFile, $errFile -Raw -ErrorAction SilentlyContinue) -join "`n")
     return $log.Trim()
 }
 
@@ -99,6 +137,8 @@ $results = foreach ($t in $targets) {
     $r.pass = $r.installed -and [bool]$r.shortcut -and $r.removed -and -not $r.shortcutLeftBehind
     $color = if ($r.pass) { 'Green' } else { 'Red' }
     Write-Host ("   installed={0} shortcut={1} arpVersion={2} removed={3} -> {4}" -f $r.installed, [bool]$r.shortcut, $r.arpVersion, $r.removed, $(if ($r.pass) { 'PASS' } else { 'FAIL' })) -ForegroundColor $color
+    if (-not $r.pass) { Write-Host ($r.installLog -replace '(?m)^', '   | ') }
+    ConvertTo-Json -InputObject ([pscustomobject]$r) -Depth 4 -Compress | Add-Content (Join-Path $OutDir 'partial-results.jsonl')
     [pscustomobject]$r
 }
 

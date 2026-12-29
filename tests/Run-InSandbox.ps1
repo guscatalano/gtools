@@ -7,11 +7,15 @@
   read-only and a results folder read-write; it runs the test at logon (the sandbox account is an
   administrator, so msi installs don't prompt), and everything in it is discarded when it closes.
 
-    .\tests\Run-InSandbox.ps1 [-Tools gterminal,deskhand] [-TimeoutMinutes 60] [-KeepOpen]
+    .\tests\Run-InSandbox.ps1 [-Tools gterminal,deskhand] [-TimeoutMinutes 60] [-StepMinutes 10] [-Published] [-KeepOpen]
+
+  By default it tests this checkout's site\install.ps1; -Published tests the one on the live site.
 #>
 param(
     [string[]]$Tools,
     [int]$TimeoutMinutes = 60,
+    [int]$StepMinutes = 10,
+    [switch]$Published,
     [switch]$KeepOpen
 )
 
@@ -24,9 +28,27 @@ if (-not (Test-Path $sandboxExe)) {
 $results = Join-Path $PSScriptRoot "sandbox-results\$(Get-Date -Format yyyyMMdd-HHmmss)"
 New-Item $results -ItemType Directory -Force | Out-Null
 $toolsArg = if ($Tools) { "-Tools $($Tools -join ',')" } else { '' }
+$toolsArg += " -StepMinutes $StepMinutes"
+if (-not $Published) { $toolsArg += ' -Script C:\gtools-site\install.ps1' }
+$site = Join-Path (Split-Path $PSScriptRoot) 'site'
+
+# Download the installers here and hand them in: Windows Sandbox's network can stall on large
+# downloads (often an MTU or VPN issue on its virtual switch), which would test the network, not gtools.
+$cache = Join-Path $PSScriptRoot 'sandbox-cache'
+New-Item $cache -ItemType Directory -Force | Out-Null
+$catalogDoc = Invoke-RestMethod 'https://guscatalano.github.io/gtools/catalog.json' -TimeoutSec 60
+$wanted = @($catalogDoc.tools | Where-Object { $_.status -eq 'available' -and $_.windows.x64.kind -in 'msi', 'nsis' -and (-not $Tools -or $_.id -in $Tools) })
+foreach ($file in $wanted.windows.x64.files) {
+    $dest = Join-Path $cache $file.name
+    if ((Test-Path $dest) -and (Get-FileHash $dest -Algorithm SHA256).Hash -eq $file.sha256) { continue }
+    Write-Host "Downloading $($file.name)"
+    & curl.exe -fsSL --retry 3 -o $dest $file.url
+    if ($LASTEXITCODE -ne 0 -or (Get-FileHash $dest -Algorithm SHA256).Hash -ne $file.sha256) { throw "Could not download $($file.url)" }
+}
+$toolsArg += ' -Cache C:\gtools-tests\sandbox-cache'
 
 # Inside the sandbox: run the test, keep its full console output, then leave a marker so we know it ended.
-$inner = "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command `"& C:\gtools-tests\Test-Installers.ps1 $toolsArg -OutDir C:\gtools-results *> C:\gtools-results\console.log; Set-Content C:\gtools-results\done.txt `$LASTEXITCODE`""
+$inner = "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command `"try { & C:\gtools-tests\Test-Installers.ps1 $toolsArg -OutDir C:\gtools-results *> C:\gtools-results\console.log; `$code = `$LASTEXITCODE } catch { `$_ | Out-String | Add-Content C:\gtools-results\console.log; `$code = 3 }; Set-Content C:\gtools-results\done.txt `$code`""
 
 $wsb = Join-Path $results 'run.wsb'
 @"
@@ -36,6 +58,11 @@ $wsb = Join-Path $results 'run.wsb'
     <MappedFolder>
       <HostFolder>$PSScriptRoot</HostFolder>
       <SandboxFolder>C:\gtools-tests</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>$site</HostFolder>
+      <SandboxFolder>C:\gtools-site</SandboxFolder>
       <ReadOnly>true</ReadOnly>
     </MappedFolder>
     <MappedFolder>
