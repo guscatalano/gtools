@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: GusCatalano.Deskhand
-PackageVersion: 0.2.109
-ReleaseDate: 2026-10-19
+PackageVersion: 0.2.110
+ReleaseDate: 2026-12-29
 Installers:
 - Architecture: x64
   InstallerType: msi
-  InstallerUrl: https://github.com/guscatalano/Deskhand/releases/download/v0.2.109/Deskhand.msi
-  InstallerSha256: B828EC9CAB59C1FC97ABDD6E129C8E53739B06E3080C71A52BCC4F0D346F200A
+  InstallerUrl: https://github.com/guscatalano/Deskhand/releases/download/v0.2.110/Deskhand.msi
+  InstallerSha256: 4AF9F65F49684A3E4FE44F990F3A8175DC72AB275029480A1C04F91B776141A4
 ManifestType: installer
 ManifestVersion: 1.6.0
